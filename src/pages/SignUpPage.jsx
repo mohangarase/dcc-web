@@ -37,7 +37,7 @@ export function SignUpPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950 p-4">
+    <div className="relative flex min-h-screen items-center justify-center p-4">
       <button
         onClick={toggleTheme}
         className="fixed right-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-100"
@@ -46,9 +46,9 @@ export function SignUpPage() {
         {isDark ? 'Light' : 'Dark'}
       </button>
 
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
+      <div className="animate-scale-pop w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl shadow-slate-200/60 dark:shadow-none">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-md">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shadow-md">
             <GraduationCap className="h-7 w-7" />
           </div>
           <h1 className="text-2xl font-bold text-slate-900">Dhakshita Computer Center</h1>

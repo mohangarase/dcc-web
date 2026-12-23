@@ -3,21 +3,39 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f7f8fc;
+    color: #0f172a;
+    background-image:
+      radial-gradient(at 15% 0%, rgba(79, 70, 229, 0.07) 0px, transparent 48%),
+      radial-gradient(at 88% 12%, rgba(6, 182, 212, 0.07) 0px, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   html.dark body {
-    background-color: #020617;
+    background-color: #060913;
     color: #f1f5f9;
+    background-image:
+      radial-gradient(at 15% 0%, rgba(79, 70, 229, 0.16) 0px, transparent 50%),
+      radial-gradient(at 85% 12%, rgba(6, 182, 212, 0.12) 0px, transparent 45%);
+    background-attachment: fixed;
   }
 
   html.dark input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']),
   html.dark select,
   html.dark textarea {
-    background-color: #0f172a;
-    border-color: #334155;
-    color: #f1f5f9;
+    background-color: rgba(15, 23, 42, 0.85);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #f8fafc;
   }
 
   html.dark input::placeholder,
@@ -26,26 +44,28 @@
   }
 }
 
+/* Polished Dark Mode Surface Overrides */
 html.dark .bg-white {
-  background-color: #0f172a !important;
+  background-color: rgba(15, 23, 42, 0.82) !important;
+  backdrop-filter: blur(12px);
 }
 
 html.dark .bg-slate-50 {
-  background-color: #1e293b !important;
+  background-color: rgba(30, 41, 59, 0.65) !important;
 }
 
 html.dark .bg-slate-100 {
-  background-color: #1e293b !important;
+  background-color: rgba(30, 41, 59, 0.85) !important;
 }
 
 html.dark .border-slate-100,
 html.dark .border-slate-200,
 html.dark .border-slate-300 {
-  border-color: #334155 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
 }
 
 html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #334155 !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
 }
 
 html.dark .text-slate-900,
@@ -68,7 +88,7 @@ html.dark .text-slate-400 {
 
 html.dark .hover\:bg-slate-50:hover,
 html.dark .hover\:bg-slate-100:hover {
-  background-color: #1e293b !important;
+  background-color: rgba(30, 41, 59, 0.9) !important;
 }
 
 html.dark .bg-indigo-50,
@@ -79,17 +99,21 @@ html.dark .bg-indigo-50\/70 {
 
 html.dark .bg-emerald-50,
 html.dark .bg-emerald-100 {
-  background-color: rgba(16, 185, 129, 0.18) !important;
+  background-color: rgba(16, 185, 129, 0.16) !important;
 }
 
 html.dark .bg-rose-50,
 html.dark .bg-rose-100 {
-  background-color: rgba(244, 63, 94, 0.18) !important;
+  background-color: rgba(244, 63, 94, 0.16) !important;
 }
 
 html.dark .bg-amber-50,
 html.dark .bg-amber-100 {
-  background-color: rgba(245, 158, 11, 0.18) !important;
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+html.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.16) !important;
 }
 
 html.dark .text-indigo-700,
@@ -115,4 +139,47 @@ html.dark .text-amber-700,
 html.dark .text-amber-800,
 html.dark .text-amber-900 {
   color: #fcd34d !important;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scalePop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-pop {
+  animation: scalePop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
 }

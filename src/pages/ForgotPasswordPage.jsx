@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { KeyRound, Sun, Moon } from 'lucide-react';
+import { KeyRound, Sun, Moon, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 import { useTheme } from '../context/ThemeContext';
 
@@ -49,21 +49,26 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 p-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950 p-4">
       <button
         onClick={toggleTheme}
-        className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-medium text-white backdrop-blur hover:bg-white/20"
+        className="fixed right-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-100"
       >
-        {isDark ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4" />}
-        {isDark ? 'Light Mode' : 'Dark Mode'}
+        {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+        {isDark ? 'Light' : 'Dark'}
       </button>
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
+
+      <div className="animate-scale-pop w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
-            <KeyRound className="h-6 w-6" />
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/20">
+            {step === 1 ? <KeyRound className="h-7 w-7" /> : <ShieldCheck className="h-7 w-7" />}
           </div>
-          <h1 className="text-xl font-bold text-slate-900">Reset Password</h1>
-          <p className="mt-1 text-sm text-slate-500">Verify via mobile OTP</p>
+          <h1 className="text-2xl font-extrabold text-slate-900">Reset Password</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {step === 1
+              ? 'Step 1 of 2 • Request 6-digit mobile OTP'
+              : 'Step 2 of 2 • Verify OTP & choose a new password'}
+          </p>
         </div>
 
         {error && <div className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</div>}
@@ -77,7 +82,9 @@ export function ForgotPasswordPage() {
         {step === 1 ? (
           <form onSubmit={handleRequestOtp} className="space-y-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Registered Mobile Number</label>
+              <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                Registered Mobile Number
+              </label>
               <input
                 type="tel"
                 required
@@ -90,7 +97,7 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60"
             >
               {loading ? 'Sending OTP...' : 'Send OTP'}
             </button>
@@ -98,18 +105,18 @@ export function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleReset} className="space-y-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">6-Digit OTP</label>
+              <label className="mb-1.5 block text-sm font-medium text-slate-700">6-Digit OTP</label>
               <input
                 type="text"
                 required
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="Enter 6-digit OTP"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tracking-widest"
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">New Password</label>
+              <label className="mb-1.5 block text-sm font-medium text-slate-700">New Password</label>
               <input
                 type="password"
                 required
@@ -123,18 +130,21 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60"
             >
               {loading ? 'Resetting...' : 'Reset Password'}
             </button>
           </form>
         )}
 
-        <p className="mt-6 text-center text-sm text-slate-500">
-          <Link to="/login" className="font-semibold text-brand-600">
-            Back to Login
+        <div className="mt-6 text-center">
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Login
           </Link>
-        </p>
+        </div>
       </div>
     </div>
   );

@@ -118,7 +118,7 @@ export function QuizPlayPage() {
   // Instructions Screen before starting
   if (!session && quizInfo) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="animate-scale-pop mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
         <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
           {quizInfo.categoryId?.name}
         </span>
@@ -172,7 +172,7 @@ export function QuizPlayPage() {
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
+    <div className="animate-fade-up mx-auto max-w-4xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm">
         <div>
           <p className="text-sm font-bold text-slate-900">{session.quiz.title}</p>

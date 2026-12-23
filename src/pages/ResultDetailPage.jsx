@@ -24,7 +24,7 @@ export function ResultDetailPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="animate-fade-up mx-auto max-w-4xl space-y-6">
       <Link to="/results" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600">
         <ArrowLeft className="h-4 w-4" /> Back to Results
       </Link>

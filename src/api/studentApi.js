@@ -49,4 +49,20 @@ export const studentApi = {
     apiClient.post('/typing/submit', payload).then((r) => r.data.data),
   getMyTypingResults: () =>
     apiClient.get('/typing/results').then((r) => r.data.data),
+
+  // Live Classroom (WebRTC View-Only)
+  getActiveLiveSessions: () =>
+    apiClient.get('/live-sessions/active').then((r) => r.data.data),
+  getLiveSession: (id) =>
+    apiClient.get(`/live-sessions/${id}`).then((r) => r.data.data),
+  joinLiveSession: (id, payload = {}) =>
+    apiClient.post(`/live-sessions/${id}/join`, payload).then((r) => r.data.data),
+  leaveLiveSession: (id, payload = {}) =>
+    apiClient.post(`/live-sessions/${id}/leave`, payload).then((r) => r.data),
+  sendLiveSignal: (id, payload) =>
+    apiClient.post(`/live-sessions/${id}/signal`, payload).then((r) => r.data.data),
+  pollLiveSignals: (id, peerId) =>
+    apiClient
+      .get(`/live-sessions/${id}/signals`, { params: { peerId } })
+      .then((r) => r.data.data),
 };

@@ -7,13 +7,24 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem('dcc_student_user');
-      return saved ? JSON.parse(saved) : null;
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (parsed?.role && parsed.role !== 'student') {
+        localStorage.removeItem('dcc_student_token');
+        localStorage.removeItem('dcc_student_user');
+        return null;
+      }
+      return parsed;
     } catch {
       return null;
     }
   });
 
-  const [token, setToken] = useState(() => localStorage.getItem('dcc_student_token'));
+  const [token, setToken] = useState(() => {
+    const savedUser = localStorage.getItem('dcc_student_user');
+    if (!savedUser) return null;
+    return localStorage.getItem('dcc_student_token');
+  });
 
   function persistSession(jwtToken, userData) {
     localStorage.setItem('dcc_student_token', jwtToken);
@@ -24,8 +35,12 @@ export function AuthProvider({ children }) {
 
   async function login(mobile, password) {
     const res = await studentApi.login({ mobile, password });
-    persistSession(res.data.token, res.data.user);
-    return res.data.user;
+    const loggedInUser = res.data.user;
+    if (loggedInUser.role !== 'student') {
+      throw new Error('Only student accounts can log in here. Use the Admin Panel for admin login.');
+    }
+    persistSession(res.data.token, loggedInUser);
+    return loggedInUser;
   }
 
   async function register(payload) {
