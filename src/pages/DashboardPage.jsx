@@ -41,6 +41,12 @@ export function DashboardPage() {
             Browse Quizzes
           </Link>
           <Link
+            to="/typing"
+            className="rounded-xl bg-indigo-500/40 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500/60"
+          >
+            Typing Practice
+          </Link>
+          <Link
             to="/materials"
             className="rounded-xl bg-indigo-500/40 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500/60"
           >

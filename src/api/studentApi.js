@@ -41,4 +41,12 @@ export const studentApi = {
     apiClient.patch(`/notifications/${id}/read`).then((r) => r.data),
   markAllNotificationsRead: () =>
     apiClient.patch('/notifications/read-all').then((r) => r.data),
+
+  // Typing Practice (Web Only)
+  getTypingParagraphs: (params) =>
+    apiClient.get('/typing/paragraphs', { params }).then((r) => r.data.data),
+  submitTypingTest: (payload) =>
+    apiClient.post('/typing/submit', payload).then((r) => r.data.data),
+  getMyTypingResults: () =>
+    apiClient.get('/typing/results').then((r) => r.data.data),
 };

@@ -16,6 +16,7 @@ import {
   GraduationCap,
   Sun,
   Moon,
+  Keyboard,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -23,6 +24,7 @@ import { useTheme } from '../context/ThemeContext';
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/quizzes', label: 'Quizzes', icon: ClipboardList },
+  { to: '/typing', label: 'Typing Practice', icon: Keyboard },
   { to: '/results', label: 'My Results', icon: Award },
   { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { to: '/materials', label: 'Study Materials', icon: BookOpen },

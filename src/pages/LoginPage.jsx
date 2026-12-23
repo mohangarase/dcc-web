@@ -9,8 +9,8 @@ export function LoginPage() {
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
-  const [mobile, setMobile] = useState('');
-  const [password, setPassword] = useState('');
+  const [mobile, setMobile] = useState('1234567890');
+  const [password, setPassword] = useState('12345678');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -104,6 +104,10 @@ export function LoginPage() {
             Create an account
           </Link>
         </p>
+        <div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs text-slate-500">
+          Quick login: <span className="font-semibold text-slate-700">1234567890</span> /{' '}
+          <span className="font-semibold text-slate-700">12345678</span>
+        </div>
       </div>
     </div>
   );
