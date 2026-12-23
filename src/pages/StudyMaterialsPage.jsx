@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FileText, Download } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
+import { resolveMediaUrl } from '../api/client';
 
 export function StudyMaterialsPage() {
   const [materials, setMaterials] = useState([]);
@@ -73,7 +74,7 @@ export function StudyMaterialsPage() {
                 <p className="mt-2 text-sm text-slate-600">{m.description || 'PDF Study Guide'}</p>
               </div>
               <a
-                href={m.fileUrl}
+                href={resolveMediaUrl(m.fileUrl)}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-2 text-xs font-semibold text-white hover:bg-brand-700"
