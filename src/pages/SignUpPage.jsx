@@ -1,0 +1,128 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { GraduationCap, Sun, Moon } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+
+export function SignUpPage() {
+  const { register } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState({
+    fullName: '',
+    mobile: '',
+    password: '',
+    confirmPassword: '',
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    if (form.password !== form.confirmPassword) {
+      setError('Password and Confirm Password do not match');
+      return;
+    }
+    setLoading(true);
+    try {
+      await register(form);
+      navigate('/', { replace: true });
+    } catch (err) {
+      setError(err.response?.data?.message || 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 p-4">
+      <button
+        onClick={toggleTheme}
+        className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-medium text-white backdrop-blur hover:bg-white/20"
+      >
+        {isDark ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4" />}
+        {isDark ? 'Light Mode' : 'Dark Mode'}
+      </button>
+      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg">
+            <GraduationCap className="h-8 w-8" />
+          </div>
+          <h1 className="text-2xl font-bold text-slate-900">Student Sign Up</h1>
+          <p className="mt-1 text-sm text-slate-500">Join Dakshita Computer Center</p>
+        </div>
+
+        {error && (
+          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Student Full Name</label>
+            <input
+              type="text"
+              required
+              value={form.fullName}
+              onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+              placeholder="Enter full name"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Mobile Number</label>
+            <input
+              type="tel"
+              required
+              value={form.mobile}
+              onChange={(e) => setForm({ ...form, mobile: e.target.value })}
+              placeholder="10-digit mobile number"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Password</label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              placeholder="Minimum 6 characters"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Confirm Password</label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={form.confirmPassword}
+              onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
+              placeholder="Re-enter password"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+          >
+            {loading ? 'Creating account...' : 'Create Student Account'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-slate-500">
+          Already registered?{' '}
+          <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-700">
+            Login here
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

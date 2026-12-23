@@ -1,0 +1,44 @@
+import apiClient from './client';
+
+export const studentApi = {
+  // Auth
+  register: (payload) => apiClient.post('/auth/register', payload).then((r) => r.data),
+  login: (payload) => apiClient.post('/auth/login', payload).then((r) => r.data),
+  forgotPassword: (payload) => apiClient.post('/auth/forgot-password', payload).then((r) => r.data),
+  resetPassword: (payload) => apiClient.post('/auth/reset-password', payload).then((r) => r.data),
+
+  // Student Profile
+  getProfile: () => apiClient.get('/students/profile').then((r) => r.data.data),
+  updateProfile: (formData) =>
+    apiClient
+      .put('/students/profile', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((r) => r.data),
+  changePassword: (payload) =>
+    apiClient.put('/students/change-password', payload).then((r) => r.data),
+
+  // Dashboard & Results
+  getDashboard: () => apiClient.get('/results/dashboard').then((r) => r.data.data),
+  getResults: () => apiClient.get('/results').then((r) => r.data.data),
+  getResultById: (id) => apiClient.get(`/results/${id}`).then((r) => r.data.data),
+
+  // Categories & Quizzes
+  getCategories: () => apiClient.get('/categories').then((r) => r.data.data),
+  getQuizzes: (params) => apiClient.get('/quizzes', { params }).then((r) => r.data.data),
+  getQuizById: (id) => apiClient.get(`/quizzes/${id}`).then((r) => r.data.data),
+  startQuiz: (id) => apiClient.post(`/quizzes/${id}/start`).then((r) => r.data.data),
+  submitQuiz: (id, payload) => apiClient.post(`/quizzes/${id}/submit`, payload).then((r) => r.data),
+  getQuizLeaderboard: (id) => apiClient.get(`/quizzes/${id}/leaderboard`).then((r) => r.data.data),
+  getGlobalLeaderboard: () => apiClient.get('/leaderboard').then((r) => r.data.data),
+
+  // Materials, Announcements, Notifications
+  getStudyMaterials: (params) =>
+    apiClient.get('/study-materials', { params }).then((r) => r.data.data),
+  getAnnouncements: () => apiClient.get('/announcements').then((r) => r.data.data),
+  getNotifications: () => apiClient.get('/notifications').then((r) => r.data.data),
+  markNotificationRead: (id) =>
+    apiClient.patch(`/notifications/${id}/read`).then((r) => r.data),
+  markAllNotificationsRead: () =>
+    apiClient.patch('/notifications/read-all').then((r) => r.data),
+};
