@@ -31,7 +31,7 @@ export function DashboardPage() {
         <p className="text-sm text-indigo-100">Welcome back,</p>
         <h2 className="mt-1 text-2xl font-bold">{user?.fullName || 'Student'}</h2>
         <p className="mt-1 text-sm text-indigo-100">
-          Dakshita Computer Center • Keep practicing and track your quiz progress!
+          Dhakshita Computer Center • Keep practicing and track your quiz progress!
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link

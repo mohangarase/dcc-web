@@ -5,14 +5,14 @@ export function SupportPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-slate-900">Help & Support</h2>
-        <p className="text-sm text-slate-500">Contact Dakshita Computer Center (DCC) for assistance.</p>
+        <p className="text-sm text-slate-500">Contact Dhakshita Computer Center for assistance.</p>
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-start gap-3">
           <MapPin className="mt-1 h-5 w-5 text-brand-600" />
           <div>
-            <p className="font-semibold text-slate-900">Dakshita Computer Center (DCC)</p>
+            <p className="font-semibold text-slate-900">Dhakshita Computer Center</p>
             <p className="text-sm text-slate-600">Main Education Campus, Computer Training Wing</p>
           </div>
         </div>

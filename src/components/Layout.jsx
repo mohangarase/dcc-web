@@ -65,8 +65,8 @@ export function Layout() {
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900">DCC Portal</p>
-              <p className="text-xs text-slate-500">Dakshita Computer Center</p>
+              <p className="text-sm font-bold text-slate-900">Dhakshita Computer Center</p>
+              <p className="text-xs text-slate-500">Student Portal</p>
             </div>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400">

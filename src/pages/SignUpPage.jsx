@@ -50,8 +50,8 @@ export function SignUpPage() {
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg">
             <GraduationCap className="h-8 w-8" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Student Sign Up</h1>
-          <p className="mt-1 text-sm text-slate-500">Join Dakshita Computer Center</p>
+          <h1 className="text-2xl font-bold text-slate-900">Dhakshita Computer Center</h1>
+          <p className="mt-1 text-sm text-slate-500">Student Sign Up</p>
         </div>
 
         {error && (
