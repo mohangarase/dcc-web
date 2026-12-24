@@ -3,8 +3,6 @@ import { io } from 'socket.io-client';
 import {
   Video,
   VideoOff,
-  Mic,
-  MicOff,
   Monitor,
   Maximize2,
   Minimize2,
@@ -557,7 +555,7 @@ export function LiveClassroomPage() {
                 }`}
               >
                 {speakerMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                {autoplayBlocked ? 'Click to Unmute' : speakerMuted ? 'Unmute Audio' : 'Audio ON'}
+                {autoplayBlocked ? 'Click for Sound' : speakerMuted ? 'Unmute Sound' : 'Sound ON'}
               </button>
 
               <button
@@ -638,26 +636,6 @@ export function LiveClassroomPage() {
               <div className="absolute left-3 top-3 flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900/85 px-2.5 py-1 text-xs font-semibold text-white">
                   <Video className="h-3.5 w-3.5" /> Instructor Camera
-                </span>
-              </div>
-
-              <div className="absolute right-3 bottom-3 flex items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold ${
-                    joinedSession.micEnabled
-                      ? 'bg-emerald-600/85 text-white'
-                      : 'bg-rose-600/85 text-white'
-                  }`}
-                >
-                  {joinedSession.micEnabled ? (
-                    <>
-                      <Mic className="h-3 w-3" /> Mic ON
-                    </>
-                  ) : (
-                    <>
-                      <MicOff className="h-3 w-3" /> Mic Muted
-                    </>
-                  )}
                 </span>
               </div>
             </div>
