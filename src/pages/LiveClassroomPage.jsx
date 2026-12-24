@@ -671,17 +671,34 @@ export function LiveClassroomPage() {
               Checking for live sessions...
             </div>
           ) : sessions.length === 0 ? (
-            <div className="py-14 text-center space-y-3">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800">
-                <VideoOff className="h-7 w-7" />
+            <div className="py-12 text-center space-y-5">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                <Video className="h-8 w-8" />
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                No Live Classes Right Now
-              </h3>
-              <p className="mx-auto max-w-md text-xs text-slate-500 dark:text-slate-400">
-                When your instructor starts a live class from Dhakshita Computer Center Admin Panel,
-                it will appear right here so you can join immediately.
-              </p>
+              <div className="space-y-1.5">
+                <h3 className="text-lg font-bold text-slate-900">
+                  No Live Classes Running Right Now
+                </h3>
+                <p className="mx-auto max-w-md text-sm text-slate-500">
+                  As soon as your instructor starts a session from Dhakshita Computer Center, click
+                  Refresh or wait a few seconds for the live class card to appear here.
+                </p>
+              </div>
+              <div className="mx-auto grid max-w-2xl grid-cols-1 gap-3 pt-2 text-left sm:grid-cols-3">
+                {[
+                  ['1. Click Join', 'Join the active class card with one click.'],
+                  ['2. Watch Live', 'See instructor webcam & PC practical screen clearly.'],
+                  ['3. Controls', 'Use Audio ON/OFF, Fullscreen, or Leave anytime.'],
+                ].map(([head, body]) => (
+                  <div
+                    key={head}
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5"
+                  >
+                    <p className="text-xs font-bold text-slate-900">{head}</p>
+                    <p className="mt-1 text-xs text-slate-500">{body}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
