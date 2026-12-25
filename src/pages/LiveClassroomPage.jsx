@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { io } from 'socket.io-client';
 import {
   Video,
@@ -645,9 +646,7 @@ export function LiveClassroomPage() {
         /* Active Live Sessions List */
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           {loading ? (
-            <div className="py-12 text-center text-sm text-slate-500">
-              Checking for live sessions...
-            </div>
+            <GradientLoader message="Checking for live sessions..." />
           ) : sessions.length === 0 ? (
             <div className="py-12 text-center space-y-5">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">

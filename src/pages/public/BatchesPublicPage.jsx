@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, Users, ArrowRight } from 'lucide-react';
 import { studentApi } from '../../api/studentApi';
@@ -49,7 +50,7 @@ export function BatchesPublicPage() {
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading batches...</div>
+        <GradientLoader message="Loading batches..." />
       ) : batches.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No open batches found for the selected course right now.

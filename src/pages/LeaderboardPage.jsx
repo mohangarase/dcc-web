@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { useParams } from 'react-router-dom';
 import { Trophy, Medal } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
@@ -69,7 +70,7 @@ export function LeaderboardPage() {
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         {loading ? (
-          <div className="p-8 text-center text-sm text-slate-500">Loading rankings...</div>
+          <GradientLoader message="Loading rankings..." />
         ) : entries.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">No scores recorded yet.</div>
         ) : (

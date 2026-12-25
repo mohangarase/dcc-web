@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import {
   Keyboard,
   Clock,
@@ -268,7 +269,7 @@ export function TypingPracticePage() {
   }
 
   if (loading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Loading typing practice panel...</div>;
+    return <GradientLoader size="lg" message="Loading typing practice panel..." />;
   }
 
   return (

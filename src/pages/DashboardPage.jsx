@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import {
   ClipboardList,
@@ -43,11 +44,7 @@ export function DashboardPage() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="py-20 text-center text-sm text-slate-500">
-        Loading Dhakshita Computer Center...
-      </div>
-    );
+    return <GradientLoader size="lg" message="Loading Dhakshita Computer Center..." className="py-20" />;
   }
 
   const stats = data?.stats || {};

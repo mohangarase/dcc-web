@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../../components/GradientLoader';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -31,7 +32,7 @@ export function CourseDetailPage() {
       .finally(() => setLoading(false));
   }, [slugOrId]);
 
-  if (loading) return <div className="py-16 text-center text-sm text-slate-500">Loading course...</div>;
+  if (loading) return <GradientLoader size="lg" message="Loading course..." className="py-16" />;
   if (error || !course) {
     return (
       <div className="py-16 text-center space-y-4">

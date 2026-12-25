@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Clock, Flag, ChevronLeft, ChevronRight, Send } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
@@ -108,7 +109,7 @@ export function QuizPlayPage() {
   }
 
   if (loading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Loading quiz...</div>;
+    return <GradientLoader size="lg" message="Loading quiz..." />;
   }
 
   if (error) {

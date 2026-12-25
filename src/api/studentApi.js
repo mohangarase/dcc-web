@@ -18,6 +18,8 @@ export const studentApi = {
       .then((r) => r.data),
   changePassword: (payload) =>
     apiClient.put('/students/change-password', payload).then((r) => r.data),
+  deleteAccount: (password) =>
+    apiClient.delete('/students/account', { data: { password } }).then((r) => r.data),
 
   // Dashboard & Results
   getDashboard: () => apiClient.get('/results/dashboard').then((r) => r.data.data),

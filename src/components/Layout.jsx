@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { studentApi } from '../api/studentApi';
 import {
   GraduationCap,
@@ -43,6 +43,9 @@ export function Layout() {
   const { user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
+  const moreMenuRef = useRef(null);
+  const profileMenuRef = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
@@ -50,6 +53,38 @@ export function Layout() {
     callNumber: '+919999999999',
     whatsappNumber: '919999999999',
   });
+
+  useEffect(() => {
+    setMoreMenuOpen(false);
+    setProfileMenuOpen(false);
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    function handlePointerDown(e) {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target)) {
+        setMoreMenuOpen(false);
+      }
+      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
+        setProfileMenuOpen(false);
+      }
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setMoreMenuOpen(false);
+        setProfileMenuOpen(false);
+        setMobileOpen(false);
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     studentApi
@@ -109,30 +144,32 @@ export function Layout() {
               </NavLink>
             ))}
 
-            <div className="relative">
+            <div className="relative" ref={moreMenuRef}>
               <button
                 type="button"
+                aria-expanded={moreMenuOpen}
                 onClick={() => setMoreMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+                  moreMenuOpen || moreNav.some((item) => location.pathname === item.to)
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                }`}
               >
-                More <ChevronDown className="h-3.5 w-3.5" />
+                More <ChevronDown className={`h-3.5 w-3.5 transition-transform ${moreMenuOpen ? 'rotate-180' : ''}`} />
               </button>
               {moreMenuOpen && (
-                <>
-                  <div className="fixed inset-0 z-10" onClick={() => setMoreMenuOpen(false)} />
-                  <div className="animate-scale-pop absolute right-0 z-20 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                    {moreNav.map((item) => (
-                      <Link
-                        key={item.to}
-                        to={item.to}
-                        onClick={() => setMoreMenuOpen(false)}
-                        className="block rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </>
+                <div className="animate-scale-pop absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                  {moreNav.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMoreMenuOpen(false)}
+                      className="block rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               )}
             </div>
           </nav>
@@ -161,8 +198,10 @@ export function Layout() {
               <Bell className="h-4 w-4" />
             </NavLink>
 
-            <div className="relative hidden sm:block">
+            <div className="relative hidden sm:block" ref={profileMenuRef}>
               <button
+                type="button"
+                aria-expanded={profileMenuOpen}
                 onClick={() => setProfileMenuOpen((v) => !v)}
                 className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1.5 pr-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
@@ -172,13 +211,11 @@ export function Layout() {
                 <span className="max-w-[100px] truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
                   {user?.fullName || 'Student'}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform ${profileMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {profileMenuOpen && (
-                <>
-                  <div className="fixed inset-0 z-10" onClick={() => setProfileMenuOpen(false)} />
-                  <div className="animate-scale-pop absolute right-0 z-20 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                <div className="animate-scale-pop absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
                     <div className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
                       <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
                         {user?.fullName}
@@ -206,7 +243,6 @@ export function Layout() {
                       <LogOut className="h-4 w-4" /> Logout
                     </button>
                   </div>
-                </>
               )}
             </div>
 

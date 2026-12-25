@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Calendar, Clock, BookOpen, CheckCircle2 } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
@@ -15,7 +16,7 @@ export function MyAcademicsPage() {
   }, []);
 
   if (loading) {
-    return <div className="py-16 text-center text-sm text-slate-500">Loading your course details...</div>;
+    return <GradientLoader size="lg" message="Loading your course details..." className="py-16" />;
   }
 
   const { enrollments, admissions } = data;

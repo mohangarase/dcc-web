@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { Bell, CheckCheck } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 
@@ -53,7 +54,7 @@ export function NotificationsPage() {
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading notifications...</div>
+        <GradientLoader message="Loading notifications..." />
       ) : items.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           You are all caught up!

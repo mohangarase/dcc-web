@@ -137,12 +137,19 @@ export function ForgotPasswordPage() {
           </form>
         )}
 
-        <div className="mt-6 text-center">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-slate-100 pt-4">
           <Link
             to="/login"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Login
+          </Link>
+          <span className="text-slate-300">•</span>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-600"
+          >
+            Institute Website
           </Link>
         </div>
       </div>

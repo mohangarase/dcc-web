@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import { BookOpen, CheckCircle2, Clock, Users, ArrowRight } from 'lucide-react';
 import { studentApi } from '../../api/studentApi';
@@ -64,7 +65,7 @@ export function CoursesPublicPage() {
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading courses...</div>
+        <GradientLoader message="Loading courses..." />
       ) : visibleCourses.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No published courses found under this filter.

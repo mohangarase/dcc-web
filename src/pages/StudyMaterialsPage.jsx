@@ -1,26 +1,34 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { FileText, Download, BookOpen } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 import { resolveMediaUrl } from '../api/client';
 
 export function StudyMaterialsPage() {
   const [materials, setMaterials] = useState([]);
+  const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [selectedCourse, setSelectedCourse] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setLoading(true);
     Promise.all([
+      studentApi.getPublicCourses(),
       studentApi.getCategories(),
-      studentApi.getStudyMaterials({ categoryId: selectedCategory || undefined }),
+      studentApi.getStudyMaterials({
+        courseId: selectedCourse || undefined,
+        categoryId: selectedCategory || undefined,
+      }),
     ])
-      .then(([cats, mats]) => {
-        setCategories(cats);
-        setMaterials(mats);
+      .then(([courseList, cats, mats]) => {
+        setCourses(courseList || []);
+        setCategories(cats || []);
+        setMaterials(mats || []);
       })
       .finally(() => setLoading(false));
-  }, [selectedCategory]);
+  }, [selectedCourse, selectedCategory]);
 
   return (
     <div className="animate-fade-up space-y-6">
@@ -34,39 +42,76 @@ export function StudyMaterialsPage() {
             Study Materials (PDF Notes)
           </h2>
           <p className="text-sm text-slate-500">
-            Download subject-wise study notes prepared by Dhakshita Computer Center.
+            Download course &amp; subject-wise study notes prepared by Dhakshita Computer Center.
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={() => setSelectedCategory('')}
-          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-            selectedCategory === ''
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          All Subjects
-        </button>
-        {categories.map((c) => (
+      {/* Course & Category Filter Pills */}
+      <div className="space-y-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        {courses.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+              Course:
+            </span>
+            <button
+              onClick={() => setSelectedCourse('')}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                selectedCourse === ''
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              All Courses
+            </button>
+            {courses.map((c) => (
+              <button
+                key={c._id}
+                onClick={() => setSelectedCourse(c._id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  selectedCourse === c._id
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {c.shortName || c.title}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+            Category:
+          </span>
           <button
-            key={c._id}
-            onClick={() => setSelectedCategory(c._id)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-              selectedCategory === c._id
+            onClick={() => setSelectedCategory('')}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              selectedCategory === ''
                 ? 'bg-brand-600 text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
             }`}
           >
-            {c.name}
+            All Categories
           </button>
-        ))}
+          {categories.map((c) => (
+            <button
+              key={c._id}
+              onClick={() => setSelectedCategory(c._id)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                selectedCategory === c._id
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading study materials...</div>
+        <GradientLoader message="Loading study materials..." />
       ) : materials.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No study materials uploaded in this category yet.
@@ -85,8 +130,15 @@ export function StudyMaterialsPage() {
                     <FileText className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-brand-600">{m.categoryId?.name}</span>
-                    <h3 className="font-bold text-slate-900">{m.title}</h3>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {m.courseId && (
+                        <span className="inline-block rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">
+                          {m.courseId.shortName || m.courseId.title}
+                        </span>
+                      )}
+                      <span className="text-xs font-bold text-brand-600">{m.categoryId?.name}</span>
+                    </div>
+                    <h3 className="mt-1 font-bold text-slate-900">{m.title}</h3>
                   </div>
                 </div>
                 <p className="mt-3 text-sm text-slate-600">{m.description || 'PDF Study Guide'}</p>

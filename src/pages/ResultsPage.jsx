@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import { Award, ArrowRight, CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
@@ -15,7 +16,7 @@ export function ResultsPage() {
   }, []);
 
   if (loading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Loading quiz history...</div>;
+    return <GradientLoader size="lg" message="Loading quiz history..." />;
   }
 
   const avg =

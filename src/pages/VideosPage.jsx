@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { PlaySquare, Play, Search, X, ExternalLink, Clock } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 
 export function VideosPage() {
   const [videos, setVideos] = useState([]);
+  const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [selectedCourse, setSelectedCourse] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
   const [activeVideo, setActiveVideo] = useState(null);
@@ -13,17 +16,20 @@ export function VideosPage() {
   useEffect(() => {
     setLoading(true);
     Promise.all([
+      studentApi.getPublicCourses(),
       studentApi.getCategories(),
       studentApi.getVideos({
+        courseId: selectedCourse || undefined,
         categoryId: selectedCategory || undefined,
       }),
     ])
-      .then(([cats, vids]) => {
+      .then(([courseList, cats, vids]) => {
+        setCourses(courseList || []);
         setCategories(cats || []);
         setVideos(vids || []);
       })
       .finally(() => setLoading(false));
-  }, [selectedCategory]);
+  }, [selectedCourse, selectedCategory]);
 
   // Group and filter videos cleanly client-side without keystroke flicker
   const groupedSections = useMemo(() => {
@@ -31,7 +37,9 @@ export function VideosPage() {
     const map = new Map();
     for (const v of videos) {
       if (query) {
-        const hay = `${v.title || ''} ${v.description || ''} ${v.categoryId?.name || ''}`.toLowerCase();
+        const hay = `${v.title || ''} ${v.description || ''} ${v.categoryId?.name || ''} ${
+          v.courseId?.title || ''
+        } ${v.courseId?.shortName || ''}`.toLowerCase();
         if (!hay.includes(query)) continue;
       }
       const catId = v.categoryId?._id || 'other';
@@ -55,10 +63,10 @@ export function VideosPage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-rose-600">Video Library</p>
             <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-              Video Classes (Category-Wise)
+              Video Classes (Course &amp; Category-Wise)
             </h2>
             <p className="text-sm text-slate-500">
-              Watch topic-wise YouTube tutorials curated by Dhakshita Computer Center.
+              Watch course &amp; topic-wise YouTube tutorials curated by Dhakshita Computer Center.
             </p>
           </div>
         </div>
@@ -75,35 +83,71 @@ export function VideosPage() {
         </div>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={() => setSelectedCategory('')}
-          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-            selectedCategory === ''
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          All Categories
-        </button>
-        {categories.map((c) => (
+      {/* Course & Category Filter Pills */}
+      <div className="space-y-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        {courses.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+              Course:
+            </span>
+            <button
+              onClick={() => setSelectedCourse('')}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                selectedCourse === ''
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              All Courses
+            </button>
+            {courses.map((c) => (
+              <button
+                key={c._id}
+                onClick={() => setSelectedCourse(c._id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  selectedCourse === c._id
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {c.shortName || c.title}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+            Category:
+          </span>
           <button
-            key={c._id}
-            onClick={() => setSelectedCategory(c._id)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-              selectedCategory === c._id
+            onClick={() => setSelectedCategory('')}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              selectedCategory === ''
                 ? 'bg-brand-600 text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
             }`}
           >
-            {c.name}
+            All Categories
           </button>
-        ))}
+          {categories.map((c) => (
+            <button
+              key={c._id}
+              onClick={() => setSelectedCategory(c._id)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                selectedCategory === c._id
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading video classes...</div>
+        <GradientLoader message="Loading video classes..." />
       ) : groupedSections.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No video classes available in this category yet.
@@ -149,9 +193,16 @@ export function VideosPage() {
                     </div>
 
                     <div className="flex-1 p-4 space-y-1.5">
-                      <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-600">
-                        {group.name}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {v.courseId && (
+                          <span className="inline-block rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                            {v.courseId.shortName || v.courseId.title}
+                          </span>
+                        )}
+                        <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-600">
+                          {group.name}
+                        </span>
+                      </div>
                       <h4 className="font-bold text-slate-900 line-clamp-2 group-hover:text-brand-600">
                         {v.title}
                       </h4>
@@ -174,6 +225,7 @@ export function VideosPage() {
             <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
               <div className="min-w-0 pr-4">
                 <p className="text-xs font-bold text-indigo-400">
+                  {activeVideo.courseId ? `${activeVideo.courseId.shortName || activeVideo.courseId.title} • ` : ''}
                   {activeVideo.categoryId?.name || 'Video Class'}
                 </p>
                 <h3 className="truncate text-base font-bold text-white">{activeVideo.title}</h3>

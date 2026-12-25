@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import { Clock, CheckCircle2, PlayCircle, Search, Sparkles, Trophy } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
@@ -95,7 +96,7 @@ export function QuizzesPage() {
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading quizzes...</div>
+        <GradientLoader message="Loading quizzes..." />
       ) : quizzes.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
           No published quizzes found in this category.

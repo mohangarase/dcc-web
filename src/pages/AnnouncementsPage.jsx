@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../components/GradientLoader';
 import { Megaphone, Pin } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 
@@ -31,7 +32,7 @@ export function AnnouncementsPage() {
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading announcements...</div>
+        <GradientLoader message="Loading announcements..." />
       ) : items.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No announcements right now.

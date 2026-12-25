@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GradientLoader } from '../../components/GradientLoader';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -110,7 +111,7 @@ export function PublicHomePage() {
             </div>
 
             {loading ? (
-              <p className="py-8 text-center text-sm text-slate-500">Loading batches...</p>
+              <GradientLoader size="sm" message="Loading batches..." className="py-6" />
             ) : batches.length === 0 ? (
               <p className="py-8 text-center text-sm text-slate-500">Batches updating soon.</p>
             ) : (

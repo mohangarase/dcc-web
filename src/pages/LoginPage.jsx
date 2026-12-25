@@ -10,6 +10,10 @@ import {
   Keyboard,
   Award,
   BookOpen,
+  Globe,
+  ArrowLeft,
+  ArrowRight,
+  UserPlus,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -40,26 +44,41 @@ export function LoginPage() {
 
   return (
     <div className="relative min-h-screen">
-      <button
-        onClick={toggleTheme}
-        className="fixed right-5 top-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-100"
-      >
-        {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
-        {isDark ? 'Light' : 'Dark'}
-      </button>
+      {/* Top Bar: Prominent Institute Website Shortcut + Theme Toggle */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 pt-5 lg:px-8">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-4 py-2 text-sm font-bold text-brand-600 shadow-sm transition hover:border-brand-400 hover:bg-indigo-50 dark:border-slate-700 dark:bg-slate-900 dark:text-indigo-300"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <Globe className="h-4 w-4" />
+          <span>Institute Website</span>
+        </Link>
+        <button
+          onClick={toggleTheme}
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-100"
+        >
+          {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+          {isDark ? 'Light' : 'Dark'}
+        </button>
+      </div>
 
-      <div className="mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-12 px-4 py-12 lg:grid-cols-2 lg:px-8">
+      <div className="mx-auto grid min-h-[calc(100vh-4.5rem)] max-w-6xl grid-cols-1 items-center gap-12 px-4 py-8 lg:grid-cols-2 lg:px-8">
         {/* Website Hero Showcase (last on mobile, left on desktop) */}
         <div className="animate-fade-up order-2 space-y-6 lg:order-1">
-          <div className="inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm">
+          <Link
+            to="/"
+            title="Go to Dhakshita Computer Center Website"
+            className="inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+          >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white">
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
               <p className="text-sm font-extrabold text-slate-900">Dhakshita Computer Center</p>
-              <p className="text-xs text-slate-500">Digital Learning &amp; Skill Portal</p>
+              <p className="text-xs text-slate-500">Digital Learning &amp; Skill Portal • Visit Website →</p>
             </div>
-          </div>
+          </Link>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
             Learn Smarter.{' '}
@@ -91,16 +110,42 @@ export function LoginPage() {
               </div>
             ))}
           </div>
+
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-5 py-2.5 text-sm font-bold text-brand-600 shadow-sm transition hover:bg-indigo-50"
+            >
+              <Globe className="h-4 w-4" /> Explore Institute Website <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/courses"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            >
+              Courses &amp; Batches
+            </Link>
+          </div>
         </div>
 
         {/* Login Form Card (first on mobile, right on desktop) */}
         <div className="animate-scale-pop order-1 mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl shadow-slate-200/60 dark:shadow-none lg:order-2">
-          <div className="mb-5 flex items-center gap-2.5 lg:hidden">
+          <Link
+            to="/"
+            title="Visit Dhakshita Computer Center Website"
+            className="mb-5 inline-flex items-center gap-2.5 rounded-xl pr-2 py-1 transition hover:opacity-80 lg:hidden"
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white">
               <GraduationCap className="h-5 w-5" />
             </div>
-            <span className="text-sm font-extrabold text-slate-900">Dhakshita Computer Center</span>
-          </div>
+            <div>
+              <span className="block text-sm font-extrabold text-slate-900">
+                Dhakshita Computer Center
+              </span>
+              <span className="block text-[11px] font-semibold text-brand-600">
+                Visit Institute Website →
+              </span>
+            </div>
+          </Link>
 
           <div className="mb-6">
             <h2 className="text-2xl font-extrabold text-slate-900">Student Sign In</h2>
@@ -172,10 +217,19 @@ export function LoginPage() {
               Create an account
             </Link>
           </p>
-          <div className="mt-4 flex items-center justify-center gap-4 text-xs font-semibold text-slate-500">
-            <Link to="/" className="hover:text-brand-600">← Institute Website</Link>
-            <span>•</span>
-            <Link to="/admission" className="text-brand-600 hover:underline">Online Admission</Link>
+          <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-5 sm:grid-cols-2">
+            <Link
+              to="/"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:border-brand-300 hover:bg-indigo-50 hover:text-brand-600"
+            >
+              <Globe className="h-4 w-4" /> Institute Website
+            </Link>
+            <Link
+              to="/admission"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-bold text-brand-600 transition hover:bg-indigo-100"
+            >
+              <UserPlus className="h-4 w-4" /> Online Admission
+            </Link>
           </div>
         </div>
       </div>
