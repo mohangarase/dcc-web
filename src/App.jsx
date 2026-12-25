@@ -2,6 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Layout } from './components/Layout';
+import { PublicLayout } from './components/PublicLayout';
+import { PublicHomePage } from './pages/public/PublicHomePage';
+import { CoursesPublicPage } from './pages/public/CoursesPublicPage';
+import { CourseDetailPage } from './pages/public/CourseDetailPage';
+import { BatchesPublicPage } from './pages/public/BatchesPublicPage';
+import { OnlineAdmissionPage } from './pages/public/OnlineAdmissionPage';
+import { MyAcademicsPage } from './pages/MyAcademicsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SignUpPage } from './pages/SignUpPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
@@ -18,10 +25,16 @@ import { ProfilePage } from './pages/ProfilePage';
 import { SupportPage } from './pages/SupportPage';
 import { TypingPracticePage } from './pages/TypingPracticePage';
 import { LiveClassroomPage } from './pages/LiveClassroomPage';
+import { VideosPage } from './pages/VideosPage';
+import { AboutPage } from './pages/AboutPage';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function GuestOrPublicRedirect({ children }) {
   return children;
 }
 
@@ -31,31 +44,46 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
+            {/* Public Computer Institute Website Routes */}
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<PublicHomePage />} />
+              <Route path="/courses" element={<CoursesPublicPage />} />
+              <Route path="/courses/:slugOrId" element={<CourseDetailPage />} />
+              <Route path="/batches" element={<BatchesPublicPage />} />
+              <Route path="/admission" element={<OnlineAdmissionPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<SupportPage />} />
+            </Route>
+
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+            {/* Authenticated Student Learning Portal */}
             <Route
-              path="/"
               element={
                 <ProtectedRoute>
                   <Layout />
                 </ProtectedRoute>
               }
             >
-              <Route index element={<DashboardPage />} />
-              <Route path="quizzes" element={<QuizzesPage />} />
-              <Route path="quizzes/:quizId/play" element={<QuizPlayPage />} />
-              <Route path="quizzes/:quizId/leaderboard" element={<LeaderboardPage />} />
-              <Route path="typing" element={<TypingPracticePage />} />
-              <Route path="live-classroom" element={<LiveClassroomPage />} />
-              <Route path="results" element={<ResultsPage />} />
-              <Route path="results/:resultId" element={<ResultDetailPage />} />
-              <Route path="leaderboard" element={<LeaderboardPage />} />
-              <Route path="materials" element={<StudyMaterialsPage />} />
-              <Route path="announcements" element={<AnnouncementsPage />} />
-              <Route path="notifications" element={<NotificationsPage />} />
-              <Route path="profile" element={<ProfilePage />} />
-              <Route path="support" element={<SupportPage />} />
+              <Route path="/portal" element={<DashboardPage />} />
+              <Route path="/dashboard" element={<Navigate to="/portal" replace />} />
+              <Route path="/my-course" element={<MyAcademicsPage />} />
+              <Route path="/quizzes" element={<QuizzesPage />} />
+              <Route path="/quizzes/:quizId/play" element={<QuizPlayPage />} />
+              <Route path="/quizzes/:quizId/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/typing" element={<TypingPracticePage />} />
+              <Route path="/live-classroom" element={<LiveClassroomPage />} />
+              <Route path="/results" element={<ResultsPage />} />
+              <Route path="/results/:resultId" element={<ResultDetailPage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/materials" element={<StudyMaterialsPage />} />
+              <Route path="/videos" element={<VideosPage />} />
+              <Route path="/announcements" element={<AnnouncementsPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/support" element={<SupportPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

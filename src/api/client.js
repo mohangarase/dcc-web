@@ -36,9 +36,17 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const reqUrl = error.config?.url || '';
+    const isAuthAttempt =
+      reqUrl.includes('/auth/login') ||
+      reqUrl.includes('/auth/register') ||
+      reqUrl.includes('/auth/forgot-password') ||
+      reqUrl.includes('/auth/reset-password');
+
+    if (error.response?.status === 401 && !isAuthAttempt) {
       localStorage.removeItem('dcc_student_token');
       localStorage.removeItem('dcc_student_user');
+      window.dispatchEvent(new CustomEvent('dcc:student-session-cleared'));
       if (!['/login', '/signup', '/forgot-password'].includes(window.location.pathname)) {
         window.location.href = '/login';
       }

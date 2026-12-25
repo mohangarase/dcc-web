@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { studentApi } from '../api/studentApi';
 
 const AuthContext = createContext(null);
@@ -32,6 +32,45 @@ export function AuthProvider({ children }) {
     setToken(jwtToken);
     setUser(userData);
   }
+
+  useEffect(() => {
+    let active = true;
+    const savedToken = localStorage.getItem('dcc_student_token');
+    if (savedToken) {
+      studentApi
+        .refreshSession()
+        .then((res) => {
+          if (!active) return;
+          const refreshedUser = res?.data?.user;
+          const refreshedToken = res?.data?.token;
+          if (refreshedToken && refreshedUser?.role === 'student') {
+            persistSession(refreshedToken, refreshedUser);
+          }
+        })
+        .catch(() => {
+          // Keep existing local session on transient network/server errors
+        });
+    }
+
+    const handleCleared = () => {
+      setToken(null);
+      setUser(null);
+    };
+    const handleStorage = (e) => {
+      if (e.key === 'dcc_student_token' && !e.newValue) {
+        setToken(null);
+        setUser(null);
+      }
+    };
+
+    window.addEventListener('dcc:student-session-cleared', handleCleared);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      active = false;
+      window.removeEventListener('dcc:student-session-cleared', handleCleared);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
 
   async function login(mobile, password) {
     const res = await studentApi.login({ mobile, password });

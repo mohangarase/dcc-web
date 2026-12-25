@@ -30,7 +30,7 @@ export function LoginPage() {
     setLoading(true);
     try {
       await login(mobile.trim(), password);
-      navigate('/', { replace: true });
+      navigate('/portal', { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Login failed');
     } finally {
@@ -172,6 +172,11 @@ export function LoginPage() {
               Create an account
             </Link>
           </p>
+          <div className="mt-4 flex items-center justify-center gap-4 text-xs font-semibold text-slate-500">
+            <Link to="/" className="hover:text-brand-600">← Institute Website</Link>
+            <span>•</span>
+            <Link to="/admission" className="text-brand-600 hover:underline">Online Admission</Link>
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { studentApi } from '../api/studentApi';
 import {
   GraduationCap,
   Sun,
@@ -18,14 +19,14 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
 const primaryNav = [
-  { to: '/', label: 'Home', end: true },
+  { to: '/portal', label: 'Dashboard', end: true },
+  { to: '/my-course', label: 'My Course' },
   { to: '/live-classroom', label: 'Live Class' },
   { to: '/quizzes', label: 'Quizzes' },
   { to: '/typing', label: 'Typing Lab' },
+  { to: '/videos', label: 'Videos' },
   { to: '/results', label: 'Results' },
-  { to: '/leaderboard', label: 'Leaderboard' },
-  { to: '/materials', label: 'Study Notes' },
-  { to: '/announcements', label: 'Notices' },
+  { to: '/materials', label: 'Notes' },
 ];
 
 export function Layout() {
@@ -34,6 +35,24 @@ export function Layout() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [contact, setContact] = useState({
+    callNumber: '+919999999999',
+    whatsappNumber: '919999999999',
+  });
+
+  useEffect(() => {
+    studentApi
+      .getSettings()
+      .then((data) => {
+        if (data) {
+          setContact({
+            callNumber: data.callNumber || '+919999999999',
+            whatsappNumber: data.whatsappNumber || '919999999999',
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   function handleLogout() {
     setProfileMenuOpen(false);
@@ -82,6 +101,12 @@ export function Layout() {
 
           {/* Right Controls */}
           <div className="flex items-center gap-2">
+            <Link
+              to="/"
+              className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100"
+            >
+              Website
+            </Link>
             <button
               onClick={toggleTheme}
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -234,19 +259,21 @@ export function Layout() {
             <Link to="/quizzes" className="hover:text-brand-600">Quizzes</Link>
             <Link to="/typing" className="hover:text-brand-600">Typing Lab</Link>
             <Link to="/materials" className="hover:text-brand-600">Study Notes</Link>
+            <Link to="/videos" className="hover:text-brand-600">Videos</Link>
             <Link to="/leaderboard" className="hover:text-brand-600">Leaderboard</Link>
+            <Link to="/about" className="hover:text-brand-600">About Us</Link>
             <Link to="/support" className="hover:text-brand-600">Support</Link>
           </div>
 
           <div className="flex gap-2">
             <a
-              href="tel:+919999999999"
+              href={`tel:${contact.callNumber}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <Phone className="h-3.5 w-3.5 text-brand-600" /> Call
             </a>
             <a
-              href="https://wa.me/919999999999"
+              href={`https://wa.me/${String(contact.whatsappNumber).replace(/\D/g, '')}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"

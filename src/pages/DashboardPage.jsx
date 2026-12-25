@@ -16,6 +16,7 @@ import {
   Video,
   Radio,
   Users,
+  PlaySquare,
 } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 import { useAuth } from '../context/AuthContext';
@@ -24,16 +25,19 @@ export function DashboardPage() {
   const { user } = useAuth();
   const [data, setData] = useState(null);
   const [liveSessions, setLiveSessions] = useState([]);
+  const [academics, setAcademics] = useState({ enrollments: [], admissions: [] });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
       studentApi.getDashboard(),
       studentApi.getActiveLiveSessions().catch(() => ({ sessions: [] })),
+      studentApi.getMyAcademics().catch(() => ({ enrollments: [], admissions: [] })),
     ])
-      .then(([dash, live]) => {
+      .then(([dash, live, acad]) => {
         setData(dash);
         setLiveSessions(live?.sessions || []);
+        setAcademics(acad || { enrollments: [], admissions: [] });
       })
       .finally(() => setLoading(false));
   }, []);
@@ -184,6 +188,58 @@ export function DashboardPage() {
         </div>
       </section>
 
+      {/* My Enrolled Course & Batch Summary */}
+      <section className="animate-fade-up rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
+              My Enrolled Course &amp; Batch
+            </p>
+            {academics.enrollments?.length > 0 ? (
+              <div className="mt-1 space-y-0.5">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  {academics.enrollments[0].courseId?.title}
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Roll No: <strong>{academics.enrollments[0].rollNumber}</strong> • Batch:{' '}
+                  <strong>{academics.enrollments[0].batchId?.name}</strong> (
+                  {academics.enrollments[0].batchId?.timing})
+                </p>
+              </div>
+            ) : academics.admissions?.length > 0 ? (
+              <div className="mt-1 space-y-0.5">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Application: {academics.admissions[0].admissionNumber}
+                </h2>
+                <p className="text-xs text-slate-600">
+                  {academics.admissions[0].courseId?.title} • Status:{' '}
+                  <strong className="uppercase">{academics.admissions[0].status}</strong>
+                </p>
+              </div>
+            ) : (
+              <p className="mt-1 text-sm text-slate-500">
+                Explore MP CPCT, DCA, or PGDCA batches and apply online anytime.
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/my-course"
+              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            >
+              My Course &amp; Syllabus
+            </Link>
+            <Link
+              to="/admission"
+              className="rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white hover:bg-brand-700"
+            >
+              Online Admission
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Live Classroom Banner Section */}
       <section className="animate-fade-up rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -267,6 +323,13 @@ export function DashboardPage() {
             title: 'PDF Study Library',
             desc: 'Downloadable notes for MS Office & IT.',
             badgeBg: 'from-rose-500 to-pink-600',
+          },
+          {
+            to: '/videos',
+            icon: PlaySquare,
+            title: 'Video Classes',
+            desc: 'Category-wise YouTube tutorials & practicals.',
+            badgeBg: 'from-violet-500 to-purple-600',
           },
           {
             to: '/leaderboard',

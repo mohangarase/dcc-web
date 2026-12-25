@@ -28,7 +28,7 @@ export function SignUpPage() {
     setLoading(true);
     try {
       await register(form);
-      navigate('/', { replace: true });
+      navigate('/portal', { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     } finally {
