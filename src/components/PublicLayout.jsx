@@ -26,7 +26,7 @@ const publicNav = [
 ];
 
 export function PublicLayout() {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [settings, setSettings] = useState({
@@ -96,7 +96,7 @@ export function PublicLayout() {
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  `rounded-full px-3.5 py-2 text-xs font-bold transition ${
+                  `whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold transition ${
                     isActive
                       ? 'bg-brand-600 text-white shadow-sm'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -120,10 +120,10 @@ export function PublicLayout() {
             {isAuthenticated ? (
               <Link
                 to="/portal"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-brand-600 px-4 py-2 text-xs font-bold text-white shadow-md hover:scale-[1.02] transition"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-indigo-600 to-brand-600 px-4 py-2 text-xs font-bold text-white shadow-md hover:scale-[1.02] transition"
               >
                 <LayoutDashboard className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{user?.fullName?.split(' ')[0] || 'Student'}</span> Portal
+                <span>Student Dashboard</span>
               </Link>
             ) : (
               <div className="hidden sm:flex items-center gap-2">

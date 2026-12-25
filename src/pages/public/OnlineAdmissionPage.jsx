@@ -26,7 +26,6 @@ export function OnlineAdmissionPage() {
     batchId: searchParams.get('batchId') || '',
     fullName: '',
     fatherName: '',
-    motherName: '',
     dob: '',
     gender: 'Male',
     mobile: '',
@@ -353,14 +352,6 @@ export function OnlineAdmissionPage() {
                   required
                   value={form.fatherName}
                   onChange={(e) => setForm({ ...form, fatherName: e.target.value })}
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Mother Name</label>
-                <input
-                  value={form.motherName}
-                  onChange={(e) => setForm({ ...form, motherName: e.target.value })}
                   className={inputClass}
                 />
               </div>
