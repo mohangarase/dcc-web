@@ -35,7 +35,8 @@ const moreNav = [
   { to: '/courses', label: 'All Courses (CPCT / DCA / PGDCA)' },
   { to: '/batches', label: 'Available Batches' },
   { to: '/admission', label: 'Online Admission Form' },
-  { to: '/', label: 'Institute Website Home' },
+  { to: '/about', label: 'About Institute' },
+  { to: '/support', label: 'Help & Support' },
 ];
 
 export function Layout() {

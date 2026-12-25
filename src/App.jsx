@@ -34,8 +34,14 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
-function GuestOrPublicRedirect({ children }) {
-  return children;
+function AdaptiveWebsiteLayout() {
+  const { isAuthenticated } = useAuth();
+  return isAuthenticated ? <Layout /> : <PublicLayout />;
+}
+
+function PublicHomeOrPortal() {
+  const { isAuthenticated } = useAuth();
+  return isAuthenticated ? <Navigate to="/portal" replace /> : <PublicHomePage />;
 }
 
 export default function App() {
@@ -44,9 +50,13 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            {/* Public Computer Institute Website Routes */}
+            {/* Public Home for Guests; Logged-in Students stay in Portal */}
             <Route element={<PublicLayout />}>
-              <Route path="/" element={<PublicHomePage />} />
+              <Route path="/" element={<PublicHomeOrPortal />} />
+            </Route>
+
+            {/* Shared Institute Pages: Public header for Guests, Portal header for Logged-in Students */}
+            <Route element={<AdaptiveWebsiteLayout />}>
               <Route path="/courses" element={<CoursesPublicPage />} />
               <Route path="/courses/:slugOrId" element={<CourseDetailPage />} />
               <Route path="/batches" element={<BatchesPublicPage />} />

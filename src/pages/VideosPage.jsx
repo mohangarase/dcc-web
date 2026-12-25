@@ -16,7 +16,6 @@ export function VideosPage() {
       studentApi.getCategories(),
       studentApi.getVideos({
         categoryId: selectedCategory || undefined,
-        search: search.trim() || undefined,
       }),
     ])
       .then(([cats, vids]) => {
@@ -24,12 +23,17 @@ export function VideosPage() {
         setVideos(vids || []);
       })
       .finally(() => setLoading(false));
-  }, [selectedCategory, search]);
+  }, [selectedCategory]);
 
-  // Group videos category-wise when displaying
+  // Group and filter videos cleanly client-side without keystroke flicker
   const groupedSections = useMemo(() => {
+    const query = search.trim().toLowerCase();
     const map = new Map();
     for (const v of videos) {
+      if (query) {
+        const hay = `${v.title || ''} ${v.description || ''} ${v.categoryId?.name || ''}`.toLowerCase();
+        if (!hay.includes(query)) continue;
+      }
       const catId = v.categoryId?._id || 'other';
       const catName = v.categoryId?.name || 'General';
       if (!map.has(catId)) {
@@ -38,7 +42,7 @@ export function VideosPage() {
       map.get(catId).items.push(v);
     }
     return Array.from(map.values());
-  }, [videos]);
+  }, [videos, search]);
 
   return (
     <div className="animate-fade-up space-y-6">
