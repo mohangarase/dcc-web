@@ -1,15 +1,6 @@
 import { useEffect, useState } from 'react';
 import { GradientLoader } from './GradientLoader';
 
-const TOUCH_SHIELD_ZONES = [
-  // Top-left video title (leaves Mute / CC / Settings free)
-  { id: 'title', classes: 'left-0 right-40 top-0 h-14 sm:h-16' },
-  // Bottom-left Share & Watch Later pill (below seekbar)
-  { id: 'share-watch-later', classes: 'bottom-0 left-0 h-11 w-[32%] max-w-[200px] sm:h-12' },
-  // Bottom-right More videos & YouTube logo (below seekbar & fullscreen)
-  { id: 'more-videos-youtube', classes: 'bottom-0 right-0 h-11 w-[64%] max-w-[420px] sm:h-12' },
-];
-
 function sanitizeVideoId(rawId) {
   const str = String(rawId || '').trim();
   if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
@@ -61,15 +52,29 @@ export function CustomYouTubePlayer({ videoId, title = '' }) {
         onLoad={() => setLoading(false)}
       />
 
-      {TOUCH_SHIELD_ZONES.map((zone) => (
-        <div
-          key={zone.id}
-          aria-hidden="true"
-          onClick={(e) => e.stopPropagation()}
-          onMouseDown={(e) => e.stopPropagation()}
-          className={`absolute z-10 bg-transparent ${zone.classes}`}
-        />
-      ))}
+      {/* Transparent shield over top-left video title (leaves Mute / CC / Settings free) */}
+      <div
+        aria-hidden="true"
+        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        className="absolute left-0 right-40 top-0 z-10 h-14 bg-transparent sm:h-16"
+      />
+
+      {/* Transparent shield over bottom-left Share & Watch Later pill (below seekbar) */}
+      <div
+        aria-hidden="true"
+        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        className="absolute bottom-0 left-0 z-10 h-11 w-[32%] max-w-[200px] bg-transparent sm:h-12"
+      />
+
+      {/* Transparent shield over bottom-right More videos & YouTube logo (below seekbar & fullscreen) */}
+      <div
+        aria-hidden="true"
+        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        className="absolute bottom-0 right-0 z-10 h-11 w-[64%] max-w-[420px] bg-transparent sm:h-12"
+      />
     </div>
   );
 }
