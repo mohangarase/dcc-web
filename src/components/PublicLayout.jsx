@@ -50,28 +50,6 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Top Info Strip */}
-      <div className="bg-slate-900 px-4 py-2 text-xs text-slate-300">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 sm:px-6 lg:px-8">
-          <span className="truncate font-medium">
-            MP CPCT • DCA • PGDCA Admissions Open • {settings.timings}
-          </span>
-          <div className="flex items-center gap-4">
-            <a href={`tel:${settings.callNumber}`} className="inline-flex items-center gap-1 hover:text-white">
-              <Phone className="h-3.5 w-3.5 text-cyan-400" /> {settings.callNumber}
-            </a>
-            <a
-              href={`https://wa.me/${waDigits}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300"
-            >
-              <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Public Institute Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
