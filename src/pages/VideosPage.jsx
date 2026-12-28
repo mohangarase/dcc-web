@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GradientLoader } from '../components/GradientLoader';
-import { PlaySquare, Play, Search, X, ExternalLink, Clock } from 'lucide-react';
+import { CustomYouTubePlayer } from '../components/CustomYouTubePlayer';
+import { PlaySquare, Play, Search, X, Clock } from 'lucide-react';
 import { studentApi } from '../api/studentApi';
 
 export function VideosPage() {
@@ -218,10 +219,16 @@ export function VideosPage() {
         </div>
       )}
 
-      {/* Embedded YouTube Player Modal */}
+      {/* Embedded Custom In-Portal YouTube Player Modal (No external YouTube / More options / More videos) */}
       {activeVideo && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 text-white shadow-2xl">
+        <div
+          onClick={() => setActiveVideo(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-sm sm:p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 text-white shadow-2xl"
+          >
             <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
               <div className="min-w-0 pr-4">
                 <p className="text-xs font-bold text-indigo-400">
@@ -230,39 +237,61 @@ export function VideosPage() {
                 </p>
                 <h3 className="truncate text-base font-bold text-white">{activeVideo.title}</h3>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={activeVideo.youtubeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" /> YouTube
-                </a>
-                <button
-                  onClick={() => setActiveVideo(null)}
-                  className="rounded-full bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700 hover:text-white"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video player"
+                className="shrink-0 rounded-full bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
 
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
-                title={activeVideo.title}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <div className="overflow-y-auto">
+              <CustomYouTubePlayer videoId={activeVideo.youtubeId} title={activeVideo.title} />
 
-            {activeVideo.description && (
-              <div className="border-t border-slate-800 px-5 py-3 text-xs text-slate-300">
-                {activeVideo.description}
-              </div>
-            )}
+              {activeVideo.description && (
+                <div className="border-t border-slate-800 px-5 py-3 text-xs text-slate-300">
+                  {activeVideo.description}
+                </div>
+              )}
+
+              {videos.length > 1 && (
+                <div className="border-t border-slate-800 px-5 py-3.5">
+                  <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Up Next Classes
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {videos
+                      .filter((v) => v._id !== activeVideo._id)
+                      .slice(0, 4)
+                      .map((v) => (
+                        <button
+                          key={v._id}
+                          type="button"
+                          onClick={() => setActiveVideo(v)}
+                          className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-2 text-left transition hover:border-brand-500 hover:bg-slate-900"
+                        >
+                          <img
+                            src={
+                              v.thumbnailUrl ||
+                              `https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg`
+                            }
+                            alt={v.title}
+                            className="h-12 w-20 shrink-0 rounded-lg object-cover"
+                          />
+                          <div className="min-w-0">
+                            <p className="line-clamp-2 text-xs font-bold text-white">{v.title}</p>
+                            <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                              {v.categoryId?.name || 'Video Class'}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
